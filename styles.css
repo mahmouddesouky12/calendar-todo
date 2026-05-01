@@ -1,0 +1,334 @@
+:root {
+  color-scheme: light;
+  --background: #f8f7f2;
+  --foreground: #202124;
+  --muted: #72706b;
+  --panel: #ffffff;
+  --line: #ddd8cd;
+  --primary: #1d6f64;
+  --primary-dark: #15534b;
+  --accent: #bf4d2e;
+  --accent-soft: #fde7df;
+  --done: #2b7a3d;
+  --shadow: 0 18px 55px rgba(40, 38, 33, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(135deg, rgba(29, 111, 100, 0.1), transparent 36%),
+    linear-gradient(315deg, rgba(191, 77, 46, 0.1), transparent 30%),
+    var(--background);
+  color: var(--foreground);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.topbar {
+  align-items: end;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin: 0 auto 24px;
+  max-width: 1120px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 4.25rem);
+  letter-spacing: 0;
+  line-height: 0.98;
+  margin: 0;
+}
+
+.status-pill {
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  display: inline-flex;
+  font-size: 0.92rem;
+  gap: 8px;
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+.status-dot {
+  background: var(--accent);
+  border-radius: 50%;
+  height: 9px;
+  width: 9px;
+}
+
+.status-dot.connected {
+  background: var(--done);
+}
+
+.workspace {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  margin: 0 auto;
+  max-width: 1120px;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.month-controls,
+.todo-header,
+.todo-row,
+.todo-form {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.month-controls,
+.todo-header {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.icon-button,
+.primary-button,
+.danger-button {
+  align-items: center;
+  border: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 42px;
+}
+
+.icon-button {
+  background: #ece7dc;
+  color: var(--foreground);
+  font-size: 1.35rem;
+  width: 42px;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: white;
+  padding: 0 18px;
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+  background: var(--primary-dark);
+}
+
+.danger-button {
+  background: transparent;
+  color: var(--accent);
+  min-height: 34px;
+  width: 34px;
+}
+
+.month-title {
+  font-size: 1.35rem;
+  font-weight: 850;
+  margin: 0;
+  text-align: center;
+}
+
+.weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekdays {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  background: #fbfaf7;
+  border: 1px solid var(--line);
+  color: var(--foreground);
+  display: grid;
+  min-height: 72px;
+  padding: 8px;
+  place-items: start;
+  position: relative;
+}
+
+.day-cell.outside {
+  color: #b5aea2;
+}
+
+.day-cell.selected {
+  background: var(--primary);
+  color: white;
+}
+
+.day-cell.today {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.todo-count {
+  background: var(--accent-soft);
+  border-radius: 999px;
+  bottom: 8px;
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 850;
+  min-width: 22px;
+  padding: 3px 7px;
+  position: absolute;
+  right: 8px;
+  text-align: center;
+}
+
+.day-cell.selected .todo-count {
+  background: white;
+}
+
+.selected-date {
+  color: var(--muted);
+  margin: -8px 0 18px;
+}
+
+.todo-form {
+  margin-bottom: 18px;
+}
+
+.todo-form input {
+  background: #fbfaf7;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--foreground);
+  flex: 1;
+  min-height: 42px;
+  min-width: 0;
+  padding: 0 12px;
+}
+
+.todo-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-row {
+  background: #fbfaf7;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  justify-content: space-between;
+  list-style: none;
+  min-height: 54px;
+  padding: 10px 10px 10px 14px;
+}
+
+.todo-title {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.todo-title input {
+  accent-color: var(--primary);
+  height: 18px;
+  width: 18px;
+}
+
+.todo-title span {
+  overflow-wrap: anywhere;
+}
+
+.todo-title.completed span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  padding: 28px;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    padding: 20px;
+  }
+
+  .topbar,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    align-items: start;
+    display: grid;
+  }
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 16px;
+  }
+
+  .day-cell {
+    font-size: 0.86rem;
+    min-height: 48px;
+    padding: 5px;
+  }
+
+  .todo-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+}

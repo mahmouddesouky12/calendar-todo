@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A simple calendar and todo list." />
+    <title>Calendar Todo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Plan your days</p>
+          <h1>Calendar Todo</h1>
+        </div>
+        <div class="status-pill" id="storage-status">
+          <span class="status-dot"></span>
+          <span>Local mode</span>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Calendar and todo list">
+        <div class="panel">
+          <div class="month-controls">
+            <button class="icon-button" id="previous-month" type="button" aria-label="Previous month">
+              &#8249;
+            </button>
+            <h2 class="month-title" id="month-title"></h2>
+            <button class="icon-button" id="next-month" type="button" aria-label="Next month">
+              &#8250;
+            </button>
+          </div>
+
+          <div class="weekdays" aria-hidden="true">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+          </div>
+
+          <div class="calendar-grid" id="calendar-grid"></div>
+        </div>
+
+        <aside class="panel">
+          <div class="todo-header">
+            <div>
+              <p class="eyebrow">Todo list</p>
+              <h2 class="month-title">Selected day</h2>
+            </div>
+          </div>
+
+          <p class="selected-date" id="selected-date"></p>
+
+          <form class="todo-form" id="todo-form">
+            <input id="todo-title" aria-label="Todo title" maxlength="200" placeholder="Add a task" />
+            <button class="primary-button" type="submit">Add</button>
+          </form>
+
+          <p class="empty-state hidden" id="message"></p>
+          <ul class="todo-list" id="todo-list"></ul>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
